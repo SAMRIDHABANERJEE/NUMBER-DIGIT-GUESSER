@@ -1,0 +1,7 @@
+{
+  "name": "Hand Guess 0-9",
+  "description": "A minimalist number guesser where you use hand gestures to guess the number 0-9.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
