@@ -1,8 +1,6 @@
 
 import { GoogleGenAI, Type } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-
 export interface GuessResult {
   digit: number | null;
   feedback: string;
@@ -18,6 +16,8 @@ export async function processVisionGuess(
   isDrawing: boolean, 
   target: number
 ): Promise<GuessResult> {
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  
   const prompt = `
     Analyze this image of a ${isDrawing ? 'handwritten sketch' : 'hand gesture'}.
     1. Identify the single digit (0-9) being shown.
@@ -69,7 +69,8 @@ export async function processVisionGuess(
       }
     });
 
-    const result = JSON.parse(response.text || "{}");
+    const text = response.text || "{}";
+    const result = JSON.parse(text);
     return {
       digit: result.digit ?? null,
       feedback: result.feedback || "I couldn't quite see that. Try again!",
